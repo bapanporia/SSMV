@@ -1,40 +1,12 @@
 
-name: Build Android APK
+      - name: Generate Android project
+        run: flutter create . --platforms=android
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Build APK
-        run: flutter build apk --release
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: SSMV-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
+      - name: Arrange Flutter source files
+        run: |
+          mkdir -p lib/screens lib/services lib/models
+          mv main.dart lib/main.dart
+          mv home_screen.dart lib/screens/home_screen.dart
+          mv college_api.dart lib/services/college_api.dart
+          mv college_post.dart lib/models/college_post.dart
 
